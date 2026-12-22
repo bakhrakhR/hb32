@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приглашение: Роме 32 годика</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100vh;overflow:hidden;background:#eef0dc}
+body{color:#1f3b4d;font-family:Georgia,"Palatino Linotype","Book Antiqua",serif}
+#stage{position:absolute;left:50%;top:50%;width:480px;height:614px;margin:-307px 0 0 -240px;transform-origin:50% 50%}
+#sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cf{position:absolute;top:-20px;width:8px;height:12px;border-radius:2px;opacity:.7;animation:fall linear forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),660px) rotate(var(--r))}}
+.mono{font-family:"Courier New",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.26em;font-weight:700}
+#head{position:absolute;left:0;right:0;top:14px;text-align:center;z-index:4}
+.kicker{font-size:13px;color:#2f7f7a;opacity:0;animation:pop .6s .2s forwards}
+.kicker:before,.kicker:after{content:"";display:inline-block;width:34px;height:2px;background:#2f7f7a;vertical-align:middle;margin:0 10px}
+.word{display:block;font-style:italic;font-size:38px;line-height:1.05;opacity:0;animation:drop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+.w1{animation-delay:.4s;margin-top:4px}.w2{animation-delay:1.2s}
+.num{display:block;font-family:"Arial Black","Helvetica Neue",Impact,sans-serif;font-weight:900;font-size:112px;letter-spacing:-.04em;line-height:.95;color:transparent;-webkit-text-stroke:3px #1f3b4d;background:repeating-linear-gradient(-45deg,#a3b35c 0 9px,#5fa7a0 9px 18px);-webkit-background-clip:text;background-clip:text;opacity:0;animation:zoom .7s .7s cubic-bezier(.3,1.6,.5,1) forwards,stripes 2s linear infinite}
+@keyframes stripes{0%{background-position:0 0}100%{background-position:51px 0}}
+@keyframes zoom{0%{opacity:0;transform:scale(.2) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+#ground{position:absolute;left:0;bottom:0;z-index:2}
+#rexwrap{position:absolute;left:224px;top:318px;width:250px;height:288px;z-index:3;cursor:pointer;opacity:0;animation:walk 1s .9s ease-out forwards}
+@keyframes walk{0%{opacity:0;transform:translateX(120px)}100%{opacity:1;transform:none}}
+#rex{width:250px;height:288px;transform-origin:50% 100%;animation:breathe 2.4s ease-in-out infinite alternate}
+#rex.toot{animation:toot .45s ease-out}
+@keyframes breathe{0%{transform:scale(1,1)}100%{transform:scale(1.015,.99)}}
+@keyframes toot{0%{transform:none}30%{transform:scale(1.05,.94) translateY(5px)}65%{transform:scale(.97,1.04) translate(4px,-3px)}100%{transform:none}}
+.cl{position:absolute;width:190px;height:104px;z-index:4;opacity:0}
+.cl.go{animation:emerge 1.1s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes emerge{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.08)}25%{opacity:1}100%{opacity:1;transform:none}}
+.cl .in{position:absolute;inset:0;animation:bob 3s ease-in-out infinite alternate}
+.cl svg{position:absolute;inset:0}
+.cl .tx{position:absolute;inset:16px 12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lbl{font-size:10px;letter-spacing:.2em;color:#2f7f7a}
+.val{font-size:24px;font-weight:700;font-style:italic;color:#1f3b4d}
+@keyframes bob{0%{transform:translateY(0) rotate(-1.5deg)}100%{transform:translateY(-6px) rotate(1.5deg)}}
+.c1{left:12px;top:462px;--dx:155px;--dy:-36px}
+.c2{left:24px;top:346px;--dx:143px;--dy:80px}
+.c3{left:36px;top:230px;--dx:131px;--dy:196px}
+.c2 .in{animation-delay:-1s}.c3 .in{animation-delay:-2s}
+.pf{position:absolute;left:262px;top:478px;border-radius:50%;border:2px solid #1f3b4d;z-index:5;pointer-events:none;animation:puff 1.4s ease-out forwards}
+@keyframes puff{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1)}}
+.pow{position:absolute;left:196px;top:498px;font-size:13px;color:#2f7f7a;z-index:5;pointer-events:none;animation:powa .9s ease-out forwards}
+@keyframes powa{0%{opacity:0;transform:scale(.4) rotate(-10deg)}30%{opacity:1;transform:scale(1.1) rotate(-6deg)}100%{opacity:0;transform:translate(-20px,-24px) rotate(-6deg)}}
+#hint{position:absolute;right:12px;top:296px;font-size:12px;font-style:italic;color:#5d6b3a;z-index:4;opacity:0;animation:pop .6s 6.5s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-40px)}100%{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="sky"></div>
+<div id="head">
+<div class="kicker mono">Приглашение</div>
+<span class="word w1">Роме</span>
+<span class="num">32</span>
+<span class="word w2">годика!</span>
+</div>
+<svg id="ground" width="480" height="40" viewBox="0 0 480 40"><g filter="url(#rough)" fill="none" stroke="#5d6b3a" stroke-width="3" stroke-linecap="round"><path d="M0,30 Q120,24 240,29 T480,27"/><path d="M40,29 l4,-9 M46,29 l1,-11 M50,29 l5,-8 M410,28 l-4,-9 M416,28 l1,-12 M421,28 l5,-8 M190,29 l3,-8 M196,29 l1,-10"/></g></svg>
+<div id="rexwrap" title="Нажми меня">
+<svg id="rex" viewBox="0 0 260 300" aria-label="Тираннозавр в праздничном колпачке">
+<defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+<g id="far"><ellipse cx="88" cy="200" rx="24" ry="30"/><path d="M76,218 L100,218 L103,262 L80,262Z"/><ellipse cx="96" cy="266" rx="22" ry="9"/></g>
+<g id="shp"><path d="M6,138 Q55,118 112,138 L118,190 Q62,178 6,138Z"/><ellipse cx="128" cy="168" rx="64" ry="50" transform="rotate(-18 128 168)"/><ellipse cx="178" cy="118" rx="27" ry="42" transform="rotate(28 178 118)"/><path d="M160,72 Q168,44 208,42 Q250,44 254,70 Q256,92 232,98 L192,100 Q164,100 160,72Z"/><ellipse cx="120" cy="196" rx="30" ry="36"/><path d="M106,215 L134,215 L139,262 L110,262Z"/><ellipse cx="133" cy="266" rx="26" ry="10"/></g>
+</defs>
+<g filter="url(#rough)" stroke-linejoin="round" stroke-linecap="round">
+<use href="#far" fill="#1f3b4d" stroke="#1f3b4d" stroke-width="9"/>
+<use href="#far" fill="#6b7d3a"/>
+<path d="M172,152 L184,166 L193,160" fill="none" stroke="#1f3b4d" stroke-width="11"/>
+<path d="M172,152 L184,166 L193,160" fill="none" stroke="#6b7d3a" stroke-width="5"/>
+<use href="#shp" fill="#1f3b4d" stroke="#1f3b4d" stroke-width="9"/>
+<use href="#shp" fill="#8a9a4b"/>
+<ellipse cx="150" cy="184" rx="30" ry="24" transform="rotate(-25 150 184)" fill="#c8d39a"/>
+<g fill="#6b7d3a"><circle cx="110" cy="134" r="6"/><circle cx="132" cy="125" r="5"/><circle cx="92" cy="146" r="4"/><circle cx="60" cy="140" r="4"/><circle cx="152" cy="116" r="4"/><circle cx="36" cy="138" r="3"/></g>
+<path d="M184,148 L198,160 L207,154" fill="none" stroke="#1f3b4d" stroke-width="11"/>
+<path d="M184,148 L198,160 L207,154" fill="none" stroke="#8a9a4b" stroke-width="5"/>
+<path d="M194,90 Q222,104 250,84" fill="none" stroke="#1f3b4d" stroke-width="3.5"/>
+<path d="M206,96 l3,6 l3,-5 l3,6 l3,-5 l3,6 l3,-6 l3,5 l3,-6" fill="#fff" stroke="#1f3b4d" stroke-width="1.8"/>
+<circle cx="214" cy="64" r="7.5" fill="#fff" stroke="#1f3b4d" stroke-width="3"/><circle cx="216" cy="65" r="3.6" fill="#1f3b4d"/><path d="M204,52 Q213,46 223,51" fill="none" stroke="#1f3b4d" stroke-width="3"/>
+<circle cx="244" cy="60" r="2.6" fill="#1f3b4d"/>
+<path d="M188,47 L209,5 L231,45 Q210,53 188,47Z" fill="#2f7f7a" stroke="#1f3b4d" stroke-width="3.5"/>
+<path d="M197,31 L222,30 M202,20 L216,19" stroke="#a3b35c" stroke-width="4"/>
+<circle cx="209" cy="6" r="7" fill="#eef0dc" stroke="#1f3b4d" stroke-width="3"/>
+</g>
+</svg>
+</div>
+<div class="cl c1"><div class="in"><svg viewBox="0 0 200 110" preserveAspectRatio="none" width="190" height="104"><path filter="url(#rough)" d="M30,96 Q6,96 9,74 Q6,50 32,50 Q32,22 62,24 Q78,6 104,14 Q128,3 147,22 Q178,18 181,47 Q198,58 191,80 Q187,98 163,96Z" fill="#dfe6c4" stroke="#1f3b4d" stroke-width="3.5"/></svg><div class="tx"><span class="lbl mono">Когда</span><span class="val">02.01.2027</span><span class="lbl mono">суббота</span></div></div></div>
+<div class="cl c2"><div class="in"><svg viewBox="0 0 200 110" preserveAspectRatio="none" width="190" height="104"><path filter="url(#rough)" d="M30,96 Q6,96 9,74 Q6,50 32,50 Q32,22 62,24 Q78,6 104,14 Q128,3 147,22 Q178,18 181,47 Q198,58 191,80 Q187,98 163,96Z" fill="#cfe5df" stroke="#1f3b4d" stroke-width="3.5"/></svg><div class="tx"><span class="lbl mono">Во сколько</span><span class="val">13:00</span></div></div></div>
+<div class="cl c3"><div class="in"><svg viewBox="0 0 200 110" preserveAspectRatio="none" width="190" height="104"><path filter="url(#rough)" d="M30,96 Q6,96 9,74 Q6,50 32,50 Q32,22 62,24 Q78,6 104,14 Q128,3 147,22 Q178,18 181,47 Q198,58 191,80 Q187,98 163,96Z" fill="#d3e1ee" stroke="#1f3b4d" stroke-width="3.5"/></svg><div class="tx"><span class="lbl mono">Где</span><span class="val">на базе</span></div></div></div>
+<div id="hint">нажми на динозавра</div>
+</div>
+<script>
+var COLORS = ["#6b7d3a", "#a3b35c", "#2f7f7a", "#3f7cac", "#9cc5b0"];
+var PUFFS = ["#dfe6c4", "#cfe5df", "#d3e1ee", "#c8d39a"];
+var stage = document.getElementById("stage");
+var sky = document.getElementById("sky");
+var rex = document.getElementById("rex");
+var hint = document.getElementById("hint");
+function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+function fit() {
+var s = Math.min(window.innerWidth / 480, window.innerHeight / 614);
+stage.style.transform = "scale(" + s + ")";
+}
+function later(el, ms) { setTimeout(function () { el.remove(); }, ms); }
+function confetti(count) {
+for (var i = 0; i < count; i++) {
+var c = document.createElement("div");
+c.className = "cf";
+c.style.left = (Math.random() * 100) + "%";
+c.style.background = pick(COLORS);
+c.style.setProperty("--dx", ((Math.random() - 0.5) * 140) + "px");
+c.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+var dur = 3 + Math.random() * 3;
+c.style.animationDuration = dur + "s";
+sky.appendChild(c);
+later(c, dur * 1000 + 200);
+}
+}
+function toot(n, word) {
+rex.classList.remove("toot");
+void rex.getBoundingClientRect();
+rex.classList.add("toot");
+for (var i = 0; i < n; i++) {
+var p = document.createElement("div");
+p.className = "pf";
+var size = 10 + Math.random() * 16;
+p.style.width = size + "px";
+p.style.height = size + "px";
+p.style.background = pick(PUFFS);
+p.style.setProperty("--x", (-30 - Math.random() * 90) + "px");
+p.style.setProperty("--y", (-70 + Math.random() * 80) + "px");
+p.style.animationDelay = (i * 0.05) + "s";
+stage.appendChild(p);
+later(p, 1600 + i * 50);
+}
+var w = document.createElement("div");
+w.className = "pow mono";
+w.textContent = word || "пуф!";
+stage.appendChild(w);
+later(w, 1000);
+}
+var clouds = [].slice.call(document.querySelectorAll(".cl"));
+var WORDS = ["пук!", "пук-пук!", "пр-р-р!"];
+var GAP = 1000;
+function play(start) {
+clouds.forEach(function (c, i) {
+setTimeout(function () {
+toot(10, WORDS[i]);
+c.classList.remove("go");
+void c.offsetWidth;
+c.classList.add("go");
+}, start + i * GAP);
+});
+}
+var busy = false;
+document.getElementById("rexwrap").addEventListener("click", function () {
+if (busy) return;
+busy = true;
+clouds.forEach(function (c) { c.classList.remove("go"); });
+hint.textContent = "ой, пардон!";
+play(300);
+setTimeout(function () { confetti(30); hint.textContent = "нажми на динозавра"; busy = false; }, 300 + 2 * GAP + 1200);
+});
+window.addEventListener("resize", fit);
+fit();
+play(1800);
+setTimeout(function () { setInterval(function () { toot(3, "пф"); }, 4200); }, 8500);
+setTimeout(function () { confetti(30); }, 1800 + 2 * GAP + 600);
+setInterval(function () { confetti(2); }, 1300);
+</script>
+</body>
+</html>
